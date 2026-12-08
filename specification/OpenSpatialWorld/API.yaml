@@ -3,7 +3,7 @@ info:
   title: OpenSpatialWorld API
   description: "The solution allows you to use a web app to enter the associated spatial experience and read and modify aspects of the world. 
     The endpoint provides a single discrete world with some aspects of spatial data management. The main purpose is to join, connect and share the spatial world."
-  version: '0.0.1'
+  version: '0.0.2'
 
 servers:
   - url: http://test.openspatialworld.io
@@ -27,9 +27,10 @@ paths:
             text/html:
               schema:
                 type: string
+    
 
 #--- World ---
-  /wow/world:
+  /{worldID}/world:
     get:
       tags:
         - world
@@ -44,7 +45,7 @@ paths:
                 $ref: "#/components/schemas/World"    
 
 #--- User ---
-  /wow/user/{userId}:
+  /{worldID}/user/{userId}:
     get:
       tags:
         - user
@@ -85,7 +86,7 @@ paths:
           description: Unexpected error
 
 #--- View ---
-  /wow/view/{viewId}:
+  /{worldID}/view/{viewId}:
     get:
       tags: 
         - view
@@ -107,7 +108,7 @@ paths:
                 $ref: "#/components/schemas/View"
 
 #--- Portal ---
-  /wow/portal/{portalId}:
+  /{worldID}/portal/{portalId}:
     get:
       tags: 
         - portal
@@ -130,7 +131,7 @@ paths:
 
 #--- Spatial Composition Graph      
 
-  /wow/spatial/{spatialID}:
+  /{worldID}/spatial/{spatialID}:
 
     get:
       tags: 
@@ -153,7 +154,7 @@ paths:
                 $ref: "#/components/schemas/Spatial"    
   
 
-  /wow/spatial/{spatialID}/node/{nodeId}:
+  /{worldID}/spatial/{spatialID}/node/{nodeId}:
 
     post:
       tags:
