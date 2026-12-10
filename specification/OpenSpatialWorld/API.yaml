@@ -3,7 +3,7 @@ info:
   title: OpenSpatialWorld API
   description: "The solution allows you to use a web app to enter the associated spatial experience and read and modify aspects of the world. 
     The endpoint provides a single discrete world with some aspects of spatial data management. The main purpose is to join, connect and share the spatial world."
-  version: '0.0.2'
+  version: '0.0.3'
 
 servers:
   - url: http://test.openspatialworld.io
@@ -358,6 +358,7 @@ components:
           type: string  
         AvatarURI:
           type: string
+          format: uri
         geoPose:
           type: object
           properties:
@@ -492,6 +493,7 @@ components:
             type: number 
         spatialAssetURI:
           type: string
+          format: uri
         appearanceURI:
           type: string
                 
