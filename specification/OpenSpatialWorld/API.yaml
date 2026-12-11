@@ -1,9 +1,9 @@
 openapi: '3.0.4'
 info:
   title: OpenSpatialWorld API
-  description: "The solution allows you to use a web app to enter the associated spatial experience and read and modify aspects of the world. 
+  description: "The solution allows you to use a web app to enter the associated spatialTwin experience and read and modify aspects of the world. 
     The endpoint provides a single discrete world with some aspects of spatial data management. The main purpose is to join, connect and share the spatial world."
-  version: '0.0.4'
+  version: '0.0.47'
 
 servers:
   - url: http://test.openspatialworld.io
@@ -110,7 +110,7 @@ paths:
           description: Unexpected error    
     get:
       tags:
-        - web app
+        - apps
       summary: Provisions a web application to deliver the default spatial experience on the given device 
       operationId: getDefaultApp
       responses:
@@ -125,7 +125,7 @@ paths:
   /{worldID}/app/{appId}:
     get:
       tags:
-        - web app
+        - apps
       summary: Provisions a web application to deliver the spatial experience on the given device 
       operationId: getApp
       responses:
@@ -223,17 +223,17 @@ paths:
               schema:
                 $ref: "#/components/schemas/Portal"        
 
-#--- Spatial Composition Graph      
+#--- Spatial Twin Graph      
 
-  /{worldID}/spatial/{spatialID}:
+  /{worldID}/spatialTwin/{spatialTwinID}:
 
     get:
       tags: 
-        - Spatial Composition Graph 
-      summary: Returns a single Spatial status as a single data state 
+        - Spatial Twin Graph 
+      summary: Returns a single Spatial Twin status as a single data state 
       operationId: getSpatialById
       parameters:
-        - name: spatialID
+        - name: spatialTwinID
           in: path
           description: ID of note to return
           required: true
@@ -245,31 +245,31 @@ paths:
           content:
             application/json:             
               schema:
-                $ref: "#/components/schemas/Spatial"    
+                $ref: "#/components/schemas/SpatialTwin"    
   
 
-  /{worldID}/spatial/{spatialID}/node/{nodeId}:
+  /{worldID}/spatialTwin/{spatialTwinID}/part/{partId}:
 
     post:
       tags:
-        - Spatial Composition Graph
-      summary: Create and add new nodes.
-      operationId: addNewNodes
+        - Spatial Twin Graph
+      summary: Create and add new parts.
+      operationId: addNewParts
       parameters:
-        - name: nodeId
+        - name: partId
           in: path
-          description: ID of existing parent node
+          description: ID of existing parent part
           required: true
           schema:
             type: integer
       requestBody:
-        description: Created and add single node
+        description: Created and add single part
         content:
           application/json:
             schema:
               type: array
               items:
-                $ref: "#/components/schemas/Node"    
+                $ref: "#/components/schemas/Part"    
       responses:
         '200':
           description: successful operation
@@ -278,16 +278,16 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/Node'
+                  $ref: '#/components/schemas/Part'
         default:
           description: Unexpected error
     get:
       tags: 
-        - Spatial Composition Graph 
-      summary: Returns a single Node tree as a single data state 
-      operationId: getNodeTreeById
+        - Spatial Twin Graph 
+      summary: Returns a single Part tree as a single data state 
+      operationId: getPartTreeById
       parameters:
-        - name: nodeId
+        - name: partId
           in: path
           description: ID of note to return
           required: true
@@ -299,25 +299,25 @@ paths:
           content:
             application/json:             
               schema:
-                $ref: "#/components/schemas/Node"    
+                $ref: "#/components/schemas/Part"    
     put:
       tags:
-        - Spatial Composition Graph
-      summary: Update an existing node.
-      operationId: updateNodeById
+        - Spatial Twin Graph
+      summary: Update an existing part.
+      operationId: updatePartById
       parameters:
-        - name: nodeId
+        - name: partId
           in: path
-          description: ID of existing parent node
+          description: ID of existing parent part
           required: true
           schema:
             type: integer
       requestBody:
-        description: Update an existent node 
+        description: Update an existent part 
         content:
           application/json:
             schema:
-                $ref: "#/components/schemas/Node"    
+                $ref: "#/components/schemas/Part"    
         required: true
       responses:
         '200':
@@ -325,32 +325,32 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Node"    
+                $ref: "#/components/schemas/Part"    
         '400':
           description: Invalid ID supplied
         '404':
-          description: node not found
+          description: part not found
         '422':
           description: Validation exception
         default:
           description: Unexpected error
     delete:
       tags:
-        - Spatial Composition Graph
-      summary: Deletes a node
-      operationId: deleteNodeById
+        - Spatial Twin Graph
+      summary: Deletes a part
+      operationId: deletePartById
       parameters:
-        - name: nodeid
+        - name: partid
           in: path
-          description: node id to delete
+          description: part id to delete
           required: true
           schema:
             type: integer
       responses:
         '200':
-          description: node deleted
+          description: part deleted
         '400':
-          description: Invalid node value
+          description: Invalid Part value
         default:
           description: Unexpected error
 
@@ -533,14 +533,14 @@ components:
                 roll:
                   type: number      
 
-    Spatial: 
+    SpatialTwin: 
       type: object
       properties:
             
         id: 
           type: number
 
-        rootNodeID: 
+        rootPartID: 
           type: number
 
         geoPose:
@@ -566,7 +566,7 @@ components:
                   type: number      
 
  
-    Node: 
+    Part: 
       type: object
       properties:
         id: 
@@ -582,7 +582,7 @@ components:
         children:
           type: array
           items:
-            $ref: '#/components/schemas/Node'
+            $ref: '#/components/schemas/part'
         localTransform:
           type: array 
           items:
