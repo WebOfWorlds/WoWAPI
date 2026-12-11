@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Part",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "integer"
+    },
+    "label": {
+      "type": "string"
+    },
+    "names": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "parent": {
+      "type": "integer"
+    },
+    "children": {
+      "type": "array",
+      "items": {
+        "$ref": "Part.schema.json"
+      }
+    },
+    "localTransform": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      }
+    },
+    "spatialAssetURI": {
+      "type": "string",
+      "format": "uri"
+    },
+    "appearanceURI": {
+      "type": "string"
+    }
+  }
+}

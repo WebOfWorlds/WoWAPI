@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "World",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "content": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "age_restriction": {
+          "type": "number"
+        },
+        "license": {
+          "type": "string"
+        },
+        "cost": {
+          "type": "string"
+        },
+        "version": {
+          "type": "number"
+        },
+        "duration": {
+          "type": "number"
+        }
+      }
+    },
+    "geoPose": {
+      "$ref": "GeoPose.schema.json"
+    },
+    "presence": {
+      "type": "object",
+      "properties": {
+        "avatar": {
+          "type": "string"
+        },
+        "navigation": {
+          "type": "string"
+        },
+        "gravity": {
+          "type": "string"
+        }
+      }
+    },
+    "technology": {
+      "type": "object",
+      "properties": {
+        "webXR-immersive": {
+          "type": "string",
+          "description": "WebXR session profile"
+        },
+        "runtime": {
+          "type": "string",
+          "description": "Web framework or gameengine used (e.g. Unreal or Unity3D)"
+        }
+      }
+    },
+    "users": {
+      "type": "object",
+      "properties": {
+        "active_user_count": {
+          "type": "integer",
+          "description": "Number of active",
+          "default": 1
+        },
+        "total_user_count": {
+          "type": "integer",
+          "description": "Total number of user with unique ID",
+          "default": 1
+        }
+      }
+    },
+    "views": {
+      "type": "object",
+      "properties": {
+        "view_count": {
+          "type": "integer",
+          "description": "Number of avalable views with unique ID",
+          "default": 1
+        }
+      }
+    },
+    "portals": {
+      "type": "object",
+      "properties": {
+        "portal_count": {
+          "type": "integer",
+          "description": "Number of available portal with unique ID",
+          "default": 1
+        }
+      }
+    }
+  }
+}

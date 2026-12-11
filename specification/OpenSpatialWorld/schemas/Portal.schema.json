@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Portal",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "number"
+    },
+    "geoPose": {
+      "$ref": "GeoPose.schema.json"
+    }
+  }
+}
