@@ -363,6 +363,8 @@ components:
     World:
       type: object
       properties:
+        id:
+            type: string
         content:
           type: object
           properties: 
