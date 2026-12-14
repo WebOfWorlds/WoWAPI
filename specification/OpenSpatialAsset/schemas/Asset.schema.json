@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Asset",
+  "type": "object",
+  "properties": {
+    "content": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "age_restriction": {
+          "type": "number"
+        },
+        "license": {
+          "type": "string"
+        },
+        "cost": {
+          "type": "string"
+        },
+        "version": {
+          "type": "number"
+        }
+      }
+    }
+  }
+}
