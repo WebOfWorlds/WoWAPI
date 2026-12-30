@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Part",
+  "title": "Node",
   "type": "object",
   "properties": {
     "id": {
@@ -21,7 +21,7 @@
     "children": {
       "type": "array",
       "items": {
-        "$ref": "Part.schema.json"
+        "$ref": "Node.schema.json"
       }
     },
     "localTransform": {
