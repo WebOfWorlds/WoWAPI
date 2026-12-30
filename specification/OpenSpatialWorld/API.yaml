@@ -1,11 +1,11 @@
 openapi: 3.1.0
 info:
   title: OpenSpatialWorld API
-  description: The solution allows you to use a web app to enter the associated spatialTwin
+  description: The solution allows you to use a web app to enter the associated spatialZone
     experience and read and modify aspects of the world. The endpoint provides a single
     discrete world with some aspects of spatial data management. The main purpose
     is to join, connect and share the spatial world.
-  version: 0.0.47
+  version: 0.0.48
 servers:
 - url: http://test.openspatialworld.io
   description: static test server with test asset references
@@ -253,14 +253,14 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Portal'
-  /{worldID}/spatialTwin/{spatialTwinID}:
+  /{worldID}/spatialZone/{spatialZoneID}:
     get:
       tags:
-      - Spatial Twin Graph
-      summary: Returns a single Spatial Twin status as a single data state
+      - Spatial Zone Graph
+      summary: Returns a single Spatial Zone status as a single data state
       operationId: getSpatialById
       parameters:
-      - name: spatialTwinID
+      - name: spatialZoneID
         in: path
         description: ID of note to return
         required: true
@@ -277,17 +277,17 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/SpatialTwin'
-  /{worldID}/spatialTwin/{spatialTwinID}/part/{partId}:
+                $ref: '#/components/schemas/SpatialZone'
+  /{worldID}/spatialZone/{spatialZoneID}/node/{nodeId}:
     post:
       tags:
-      - Spatial Twin Graph
-      summary: Create and add new parts.
-      operationId: addNewParts
+      - Spatial Zone Graph
+      summary: Create and add new nodes.
+      operationId: addNewNodes
       parameters:
-      - name: partId
+      - name: nodeId
         in: path
-        description: ID of existing parent part
+        description: ID of existing parent node
         required: true
         schema:
           type: integer
@@ -296,19 +296,19 @@ paths:
         required: true
         schema:
           type: string
-      - name: spatialTwinID
+      - name: spatialZoneID
         in: path
         required: true
         schema:
           type: integer
       requestBody:
-        description: Created and add single part
+        description: Created and add single node
         content:
           application/json:
             schema:
               type: array
               items:
-                $ref: '#/components/schemas/Part'
+                $ref: '#/components/schemas/Node'
       responses:
         '200':
           description: successful operation
@@ -317,16 +317,16 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/Part'
+                  $ref: '#/components/schemas/Node'
         default:
           description: Unexpected error
     get:
       tags:
-      - Spatial Twin Graph
-      summary: Returns a single Part tree as a single data state
-      operationId: getPartTreeById
+      - Spatial Zone Graph
+      summary: Returns a single Node tree as a single data state
+      operationId: getNodeTreeById
       parameters:
-      - name: partId
+      - name: nodeId
         in: path
         description: ID of note to return
         required: true
@@ -337,7 +337,7 @@ paths:
         required: true
         schema:
           type: string
-      - name: spatialTwinID
+      - name: spatialZoneID
         in: path
         required: true
         schema:
@@ -348,16 +348,16 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Part'
+                $ref: '#/components/schemas/Node'
     put:
       tags:
-      - Spatial Twin Graph
-      summary: Update an existing part.
-      operationId: updatePartById
+      - Spatial Zone Graph
+      summary: Update an existing node.
+      operationId: updateNodeById
       parameters:
-      - name: partId
+      - name: nodeId
         in: path
-        description: ID of existing parent part
+        description: ID of existing parent node
         required: true
         schema:
           type: integer
@@ -366,17 +366,17 @@ paths:
         required: true
         schema:
           type: string
-      - name: spatialTwinID
+      - name: spatialZoneID
         in: path
         required: true
         schema:
           type: integer
       requestBody:
-        description: Update an existent part
+        description: Update an existent node
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Part'
+              $ref: '#/components/schemas/Node'
         required: true
       responses:
         '200':
@@ -384,24 +384,24 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Part'
+                $ref: '#/components/schemas/Node'
         '400':
           description: Invalid ID supplied
         '404':
-          description: part not found
+          description: node not found
         '422':
           description: Validation exception
         default:
           description: Unexpected error
     delete:
       tags:
-      - Spatial Twin Graph
-      summary: Deletes a part
-      operationId: deletePartById
+      - Spatial Zone Graph
+      summary: Deletes a node
+      operationId: deleteNodeById
       parameters:
-      - name: partId
+      - name: nodeId
         in: path
-        description: part id to delete
+        description: node id to delete
         required: true
         schema:
           type: integer
@@ -410,16 +410,16 @@ paths:
         required: true
         schema:
           type: string
-      - name: spatialTwinID
+      - name: spatialZoneID
         in: path
         required: true
         schema:
           type: integer
       responses:
         '200':
-          description: part deleted
+          description: node deleted
         '400':
-          description: Invalid Part value
+          description: Invalid Node value
         default:
           description: Unexpected error
 components:
@@ -432,9 +432,9 @@ components:
       $ref: ./schemas/View.schema.json
     Portal:
       $ref: ./schemas/Portal.schema.json
-    SpatialTwin:
-      $ref: ./schemas/SpatialTwin.schema.json
-    Part:
-      $ref: ./schemas/Part.schema.json
+    SpatialZone:
+      $ref: ./schemas/SpatialZone.schema.json
+    Node:
+      $ref: ./schemas/Node.schema.json
     GeoPose:
       $ref: ./schemas/GeoPose.schema.json
